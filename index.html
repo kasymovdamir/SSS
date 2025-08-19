@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добро пожаловать</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            /* Light gradient background */
+            background: linear-gradient(135deg, #8B0000 0%, #4A0E0E 100%);
+            background-attachment: fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Sharp geometric background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpolygon points='20,0 0,20 30,15' fill='%23000' opacity='0.15'/%3E%3Cpolygon points='80,10 90,0 100,25' fill='%23000' opacity='0.12'/%3E%3Cpolygon points='0,80 15,100 25,70' fill='%23000' opacity='0.1'/%3E%3Cpolygon points='75,85 100,100 90,75' fill='%23000' opacity='0.18'/%3E%3Cpolygon points='45,25 55,15 65,25 55,35' fill='%23000' opacity='0.14'/%3E%3Cpolygon points='25,45 35,35 45,45 35,55' fill='%23000' opacity='0.16'/%3E%3C/svg%3E");
+            z-index: -2;
+            opacity: 0.7;
+        }
+
+        /* Additional sharp decorative elements */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                /* Diagonal sharp lines */
+                linear-gradient(45deg, transparent 85%, rgba(0, 0, 0, 0.1) 86%, rgba(0, 0, 0, 0.1) 88%, transparent 89%),
+                linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.08) 76%, rgba(0, 0, 0, 0.08) 78%, transparent 79%),
+                linear-gradient(135deg, transparent 65%, rgba(0, 0, 0, 0.06) 66%, rgba(0, 0, 0, 0.06) 68%, transparent 69%);
+            z-index: -1;
+        }
+
+        /* Header styles */
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Main content styles */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .content-block {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .welcome-heading {
+            font-size: 2.8rem;
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .description-text {
+            font-size: 1.2rem;
+            color: #718096;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        /* Interactive button styles */
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(45deg, #8B0000, #B22222);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(139, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(139, 0, 0, 0.4);
+            background: linear-gradient(45deg, #A0000A, #DC143C);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 15px rgba(139, 0, 0, 0.3);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Footer styles */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        footer p {
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .content-block {
+                padding: 2rem 1.5rem;
+                margin: 0 1rem;
+            }
+
+            .welcome-heading {
+                font-size: 2.2rem;
+            }
+
+            .description-text {
+                font-size: 1.1rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 1.5rem 1rem;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .content-block {
+                padding: 1.5rem 1rem;
+            }
+
+            .welcome-heading {
+                font-size: 1.8rem;
+            }
+
+            .description-text {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-block {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        header h1 {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Sharp decorative elements */
+        .sharp-element {
+            position: fixed;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: -1;
+        }
+
+        .sharp-triangle-1 {
+            width: 0;
+            height: 0;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-bottom: 120px solid rgba(0, 0, 0, 0.15);
+            top: 10%;
+            left: 5%;
+            transform: rotate(25deg);
+        }
+
+        .sharp-triangle-2 {
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 90px solid rgba(0, 0, 0, 0.12);
+            top: 20%;
+            right: 8%;
+            transform: rotate(-45deg);
+        }
+
+        .sharp-triangle-3 {
+            width: 0;
+            height: 0;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 75px solid rgba(0, 0, 0, 0.18);
+            bottom: 15%;
+            left: 10%;
+            transform: rotate(70deg);
+        }
+
+        .sharp-triangle-4 {
+            width: 0;
+            height: 0;
+            border-left: 45px solid transparent;
+            border-right: 45px solid transparent;
+            border-bottom: 65px solid rgba(0, 0, 0, 0.14);
+            bottom: 25%;
+            right: 15%;
+            transform: rotate(-20deg);
+        }
+
+        .sharp-diamond {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.16);
+            transform: rotate(45deg);
+            top: 50%;
+            left: 3%;
+        }
+
+        .sharp-diamond-2 {
+            width: 30px;
+            height: 30px;
+            background: rgba(0, 0, 0, 0.13);
+            transform: rotate(45deg);
+            top: 35%;
+            right: 5%;
+        }
+
+        .jagged-line {
+            position: fixed;
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(45deg, transparent 0%, rgba(0, 0, 0, 0.1) 25%, transparent 50%, rgba(0, 0, 0, 0.1) 75%, transparent 100%);
+            top: 60%;
+            left: 20%;
+            transform: rotate(15deg);
+            z-index: -1;
+        }
+
+        .jagged-line-2 {
+            position: fixed;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(-45deg, transparent 0%, rgba(0, 0, 0, 0.08) 30%, transparent 60%, rgba(0, 0, 0, 0.08) 80%, transparent 100%);
+            top: 75%;
+            right: 25%;
+            transform: rotate(-30deg);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sharp decorative background elements -->
+    <div class="sharp-element sharp-triangle-1"></div>
+    <div class="sharp-element sharp-triangle-2"></div>
+    <div class="sharp-element sharp-triangle-3"></div>
+    <div class="sharp-element sharp-triangle-4"></div>
+    <div class="sharp-element sharp-diamond"></div>
+    <div class="sharp-element sharp-diamond-2"></div>
+    <div class="jagged-line"></div>
+    <div class="jagged-line-2"></div>
+
+    <!-- Header with website title -->
+    <header>
+        <h1>by Seenjestro</h1>
+    </header>
+
+    <!-- Main content block -->
+    <main>
+        <div class="content-block">
+            <h2 class="welcome-heading">Добро пожаловать!</h2>
+            <p class="description-text">
+                Интерактивный веб-сайт с актуальной информацией о мете Dota 2. 
+                Нажмите кнопку ниже, чтобы получить свежий тир-лист мидеров с описанием сильных и слабых сторон каждого героя.
+            </p>
+            <button class="cta-button" onclick="showWelcomeAlert()">
+                Показать мету Dota 2
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer with copyright -->
+    <footer>
+        <p>&copy; 2025 by Seenjestro. Все права защищены.</p>
+    </footer>
+
+    <script>
+        /**
+         * Displays Dota 2 mid lane tier list when the button is clicked
+         */
+        function showWelcomeAlert() {
+            const tierList = `
+🏆 DOTA 2 МИДЕРЫ - ТИР ЛИСТ (Патч 7.39d, Август 2025)
+
+📊 S-TIER (МЕТА ДОМИНАТОРЫ):
+🔥 Storm Spirit - Король мида (баф регена маны)
+🔥 Ember Spirit - Сильный тимфайтер (баф Flame Guard)
+🔥 Queen of Pain - Фаворит профессионалов
+
+⭐ A-TIER (СИЛЬНЫЕ И СТАБИЛЬНЫЕ):
+⚔️ Templar Assassin - Физический урон
+⚔️ Invoker - Арсенал Магус возвращается
+⚔️ Puck - Универсальный инициатор
+⚔️ Shadow Fiend - Классический керри-мид
+
+🎯 B-TIER (СИТУАТИВНЫЕ ПИКИ):
+🎵 Leshrac - Диско пони (53% винрейт)
+🛡️ Dragon Knight - Безопасный, танковый вариант
+🎯 Sniper - Дальнобойный урон
+
+⚠️ C-TIER (НИШЕВЫЕ):
+🤖 Tinker - Бывший король меты
+👻 Death Prophet - Пушер башен
+
+🔥 АКТУАЛЬНЫЕ ТРЕНДЫ:
+• Мета фаворизирует героев с мобильностью
+• Storm Spirit доминирует благодаря бафам маны
+• Ember Spirit силен после бафа Flame Guard
+            `;
+            
+            alert(tierList);
+        }
+
+        /**
+         * Add smooth scroll behavior and additional interactivity
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add ripple effect to button clicks
+            const button = document.querySelector('.cta-button');
+            
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    background: rgba(255, 255, 255, 0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                `;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+            
+            // Add CSS for ripple animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
